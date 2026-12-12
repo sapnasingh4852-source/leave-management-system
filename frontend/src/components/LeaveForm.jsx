@@ -21,11 +21,12 @@ function LeaveForm({ initialData, onSubmit, submitButtonText = 'Submit', isSubmi
     const todayStr = new Date().toISOString().split('T')[0];
 
     const handleSubmit = (e) => {
+        e.preventDefault();
+
         if (fromDate < todayStr) {
             setError('From Date cannot be earlier than today.');
             return;
         }
-        e.preventDefault();
         setError('');
 
         if (!leaveType || !fromDate || !toDate || !reason.trim()) {
